@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Erdos1131.erdos_1131", "Erdos1131.minI_upper_bound", "Erdos1131.minI_lower_bound", "Erdos1131.not_tendsto_one", "Erdos1131.lagrangeIntegral_explicit_lower_bound"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

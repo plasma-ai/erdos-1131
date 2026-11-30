@@ -1,0 +1,354 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1131: the sum of squared L² norms of the Lagrange basis on [-1, 1]"
+  description: >-
+    A Lean proof of the sharp first-order asymptotic for Erdős Problem 1131,
+    first proved in October 2026 in an unsigned manuscript attributed to
+    Liam Price and in a manuscript by Kaiwen Jin. For n distinct nodes in
+    [−1, 1], let I be the integral over that interval of the sum of squares
+    of the Lagrange basis polynomials and let mₙ be its infimum over node
+    sets. Lean proves n(2 − mₙ) → Γ(1/4)⁴/(16π²), with matching upper and
+    lower bounds, and rules out coefficient 1. As a supporting estimate,
+    Lean proves I ≥ 2 − 807/n for every node set with n ≥ 1.
+  authors:
+    - "Ryan Pettry"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryan Pettry"
+    - "Jacob Parish"
+    - "Andrew Turner"
+
+classification:
+  arxiv: ["math.CA"]
+  msc2020: ["41A05", "41A44", "33C45"]
+
+sources:
+  - title: "Erdős Problem #1131"
+    authors: ["Thomas F. Bloom"]
+    id: "https://www.erdosproblems.com/1131"
+    relationship: "background"
+    note: >-
+      Accessed 2026-11-25. Bloom's catalog entry supplies the problem number
+      and statement. The page, last edited on 2026-01-23, records the bounds
+      of Erdős, Szabados, Varma and Vértesi and no result after 1994. The
+      discussion includes the claim by GPT-5.5 Pro that Price posted in April
+      and mzn's certified brackets for min I at n = 2, …, 5, posted on
+      2026-08-14 at https://erdosproblems.com/forum/thread/1131#post-8444.
+  - title: "Bestimmung derjenigen Abszissen eines Intervalles, für welche die Quadratsumme der Grundfunktionen der Lagrangeschen Interpolation im Intervalle ein möglichst kleines Maximum besitzt"
+    authors: ["L. Fejér"]
+    id: "https://www.numdam.org/item/ASNSP_1932_2_1_3_263_0/"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Ann. Scuola Norm. Sup. Pisa Cl. Sci. (2) 1 (1932), no. 3, 263–276.
+      Shows that ±1 and the zeros of the derivative of the Legendre
+      polynomial minimize the maximum of ∑_k l_k(x)² on [-1, 1]. The upper
+      bound starts from the Hermite interpolation identity used there.
+  - title: "On a problem of P. Erdős"
+    authors: ["J. Szabados"]
+    id: "https://link.springer.com/article/10.1007/BF02020451"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Acta Math. Acad. Sci. Hungar. 17 (1966), 155–157. Shows that Fejér's
+      nodes fail to minimize I for every n > 3.
+  - title: "On an interpolation theoretical extremal problem"
+    authors: ["P. Erdős", "J. Szabados", "A. K. Varma", "P. Vértesi"]
+    id: "https://real-j.mtak.hu/5471/1/StudScientMath_29.pdf"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Studia Sci. Math. Hungar. 29 (1994), 55–60. Proves the lower bound
+      2 − O((log n)²/n) ≤ min I. Integrating their equation (5) gives
+      I = 2 − 2/(2n − 1) at Fejér's nodes, the upper bound quoted by Bloom.
+      They conjecture min I = 2 − (1 + o(1))/n.
+  - title: "An extremal problem of Erdős in interpolation theory"
+    authors: ["L. Brutman", "D. Toledano"]
+    id: "https://doi.org/10.1016/S0898-1221(97)00232-0"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Comput. Math. Appl. 34 (1997), no. 12, 37–47. The abstract reports
+      high-precision numerical optimization for n = 3, …, 100 and Richardson
+      extrapolation of the first two asymptotic terms, giving a numerical
+      disproof of the 1994 conjecture. Jin's §1 places the 1.094219…
+      prediction for the leading coefficient of 2 − min I at Eq. (28),
+      Tables 1–2, and cites Eqs. (33), (35)–(36) for the separate Average
+      node set and its conjectured asymptotic optimality. Jin's §6.2 cites
+      Theorem 2.1, Eq. (7), for the cardinal-square identity.
+  - title: "Asymptotics of Erdős's L² Lagrange interpolation problem: arcsine distribution and Airy endpoint universality"
+    authors: ["Rafik Zeraoulia"]
+    id: "https://www.preprints.org/manuscript/202601.0875"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Posted on 2026-01-13. Zenodo versions dated 2026-01-11 and 2026-01-18
+      are at https://doi.org/10.5281/zenodo.18210226 and
+      https://doi.org/10.5281/zenodo.18290797. Claims the unconditional
+      bound min I ≥ 2 − O(1/n) without specifying the constant. Its
+      first-order analysis depends on an endpoint universality conjecture.
+  - title: "Perturbed Lobatto nodes"
+    contributors:
+      - name: "Liam Price"
+        role: "forum poster"
+    id: "https://www.erdosproblems.com/forum/thread/1131#post-5917"
+    type: "web discussion"
+    relationship: "background"
+    note: >-
+      On 2026-04-26, Price posted a disproof claimed by GPT-5.5 Pro and
+      linked a live Overleaf project. The unsigned version compiled in
+      October claims min I ≤ 2 − (1 + ε)/n for some ε > 0 and all large n.
+      The proposed nodes come from perturbing the Legendre–Lobatto nodes.
+  - title: "Erdős Problem 1131 is false"
+    authors: ["seanm27lol"]
+    id: "https://github.com/seanm27lol/erdos-1131-lean/blob/31574acf09ae50430c08da92288800fe7d26c7fd/SOLUTION.md"
+    type: "other"
+    relationship: "independently-proves"
+    note: >-
+      Proof published with Lean code on 2026-07-23. The roots of
+      T_n − T_{n−2}/6 give n(2 − min I) ≥ 106/105 for n ≥ 24781, proving
+      the negative answer formalized as not_tendsto_one.
+  - title: "Exact four-node minimum for Erdős Problem 1131"
+    authors: ["Patrick White"]
+    id: "https://raw.githubusercontent.com/pw/erdosproblemaday-verification/fc14c82ce5ab736fefe3cb6c79bebc54cde77e1c/1131/n4-exact/README.md"
+    type: "other"
+    relationship: "background"
+    note: >-
+      Published in August 2026. Gives an exact global certificate for n = 4.
+  - title: "Sharp asymptotics for quadratic Lagrange interpolation"
+    contributors:
+      - name: "Liam Price"
+        role: "attributed author"
+    id: "https://github.com/Leeham06972452/1131-sharp-asymptotic/blob/36c0067b522ef5cc7b923d06b393509c7f3f8722/main.pdf"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Unsigned manuscript attributed to Liam Price and committed on
+      2026-10-23. The date of first public access is unknown. The
+      repository is owned by the GitHub account named Liam Price, and the
+      manuscript commits use the same email as the initial commit authored
+      in Price's name. We formalize the sharp asymptotic in Theorem 1.1.
+      The Lean proof follows the blueprint and uses the same Jacobi–Lobatto
+      nodes.
+  - title: "Sharp first-order asymptotics for the squared Lagrange interpolation integral"
+    authors: ["Kaiwen Jin"]
+    id: "https://github.com/yuiyuiui/awards/blob/f76795e4767c71cedad883129ba82ab788a2f154/papers/JSP-000938-sharp-asymptotics-v1.pdf"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Version 1, posted on 2026-10-24 in
+      https://github.com/TheJustinSunPrize/awards/pull/5133. We formalize
+      the sharp asymptotic in Theorem 1.1. The Lean proof follows the
+      blueprint, whose lower bound shares the structure of §§2–5. Jin uses
+      interior Jacobi nodes for the upper bound. Jin's Eq. (2.1) gives the
+      stronger explicit estimate
+      I ≥ 2 − (49 + 8π)/(2n) + 1/[n(2n−1)] for n ≥ 2.
+  - title: "An exact algebraic construction for Erdős's interpolation minimum"
+    authors: ["Will Howe", "Grant Huffman", "Jensen Kohlmeyer", "Liam Kruer"]
+    id: "https://hexagonmath.org/2611.00757v1"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Posted in November 2026. Gives the exact minimum for each positive n
+      as a specified real root of an explicit polynomial and proves that
+      the minimum is attained.
+  - title: "Orthogonal Polynomials"
+    authors: ["G. Szegő"]
+    id: "Amer. Math. Soc. Colloquium Publications 23, 4th ed., Providence (1975)"
+    type: "book"
+    relationship: "background"
+    note: >-
+      Amer. Math. Soc. Colloquium Publications 23, 4th ed., 1975. Source of
+      the Jacobi polynomial identities, the Christoffel–Darboux formula
+      and the Gauss–Jacobi weights. The upper bound derives the required
+      asymptotics from the Liouville normal form.
+  - title: "Blueprint: the sharp asymptotic for the sum of squared L² norms of the Lagrange basis"
+    authors: ["Plasma AI"]
+    id: "https://github.com/plasma-ai/erdos-1131/blob/main/blueprint/proof.md"
+    type: "other"
+    relationship: "other"
+    note: >-
+      The prose proofs accompanying this repository, in blueprint/. Not
+      refereed. The blueprint gives the two proofs and traces their steps
+      through the Lean development.
+
+related_formalizations:
+  - id: "https://github.com/seanm27lol/erdos-1131-lean/tree/31574acf09ae50430c08da92288800fe7d26c7fd"
+    relationship: "independent"
+    note: >-
+      Lean proof of the disproof of convergence to 1, published on
+      2026-07-23. It proves the content of not_tendsto_one.
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/4585"
+    relationship: "independent"
+    note: >-
+      Open as of 2026-11-25. Proposes Lean statements for both questions
+      and links to the July proof for the second question.
+  - id: "https://jig.so/p/345?s=3"
+    relationship: "independent"
+    note: >-
+      savcab ported seanm27lol's Lean proof of the Chebyshev refutation to
+      Jig on 2026-09-07.
+  - id: "https://github.com/Ghuffy1/erdos-1131-exact-minimum/tree/c92a579e22deadb32960c97fe11779e3d9df3251"
+    relationship: "independent"
+    note: >-
+      Lean proof of attainment and an exact algebraic formula for the
+      minimum at each positive n. It also ports the July disproof.
+
+status:
+  scope: >-
+    Comparator checks five theorems, with no hypotheses beyond their
+    statements. The limit is n(2 − minI n) → Γ(1/4)⁴/(16π²) (erdos_1131).
+    For every ε > 0, eventually
+    minI n ≤ 2 − (Γ(1/4)⁴/(16π²) − ε)/n (minI_upper_bound) and
+    2 − (Γ(1/4)⁴/(16π²) + ε)/n ≤ minI n (minI_lower_bound).
+    The sequence n(2 − minI n) does not tend to 1 (not_tendsto_one).
+    For n ≥ 1 and every admissible node set x,
+    2 − 807/n ≤ lagrangeIntegral x (lagrangeIntegral_explicit_lower_bound).
+    The statements concern the asymptotic minimum: they give no rate of
+    convergence, no exact value of minI n for fixed n and no minimizing
+    nodes, and they do not assert that the infimum is attained. For the
+    nodes ±1 and the zeros of P_{n−2}^{(a,a)}, with m = n − 2, Upper/Limit
+    and Upper/HilbertTransform prove
+    m(2 − I) → c(a) = 2Γ(5/2 − a)Γ(a)/(Γ(a − 1/2)Γ(2 − a)) for
+    1 < a < 3/2, and Upper/Limit proves the n-normalized limit at a = 5/4.
+    The blueprint proves the n-normalized formula on 1/2 < a < 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-sol", "gpt-6.2-astra"]
+      framework: "Codex"
+      tool_setup: "Research with shell access and Python."
+      prompting_notes: >-
+        GPT-6.2 Sol and GPT-6.2 Astra in Codex used the numerical study and
+        the heuristic variational argument to write the upper bound for the
+        Jacobi–Lobatto nodes and the lower bound for every node set, under
+        human direction.
+    - method: "agent"
+      models: ["claude-opus-5-5", "claude-fable-5-2"]
+      framework: "Claude Code"
+      tool_setup: "Research with shell access and Python."
+      prompting_notes: >-
+        Claude Opus 5.5 and Claude Fable 5.2 in Claude Code contributed to
+        the same research under human direction. Numerical exploration of
+        near-optimal node sets identified the Jacobi–Lobatto family, its
+        limit c(a) and the constant Γ(1/4)⁴/(16π²). The research also
+        proposed a variational argument using the arithmetic–geometric mean
+        inequality for an H^{1/2} energy. Claude Code wrote both complete
+        proofs into blueprint/.
+    - method: "agent"
+      models: ["gpt-6.2-sol", "gpt-6.2-astra"]
+      framework: "Codex"
+      tool_setup: "Lean 4.35.0-rc4, Mathlib, Lake, and Python."
+      prompting_notes: >-
+        GPT-6.2 Sol and GPT-6.2 Astra in Codex proved lemmas of the Lean
+        development under human direction.
+    - method: "agent"
+      models: ["claude-opus-5-5", "claude-fable-5-2"]
+      framework: "Claude Code"
+      tool_setup: "Lean 4.35.0-rc4, Mathlib, Lake, Comparator, and Python."
+      prompting_notes: >-
+        Claude Opus 5.5 and Claude Fable 5.2 in Claude Code proved lemmas of
+        the Lean development and wrote the final assembly in
+        FinalAssembly.lean and Solution.lean, under human direction.
+  notes: >-
+    GPT-6.2 Sol and GPT-6.2 Astra in Codex and Claude Opus 5.5 and Claude
+    Fable 5.2 in Claude Code developed the two paper proofs in blueprint/:
+    the upper bound at the Jacobi–Lobatto nodes and the lower bound for
+    every node set. The October manuscripts, one attributed to Liam Price
+    and one by Kaiwen Jin, predate this project and obtain the same sharp
+    constant. The same models produced the Lean formalization in Codex and
+    Claude Code. The Lean statements, blueprint and Lean proof were written
+    under human direction.
+
+fidelity:
+  divergences: >-
+    A node set is an injective map Fin n → ℝ with values in [-1, 1], so the
+    nodes are distinct and may include the endpoints; I is symmetric in the
+    nodes, so their order is irrelevant. l_k is Mathlib's Lagrange.basis on
+    Finset.univ, the product ∏_{i ≠ k} (X − x_i)/(x_k − x_i) of the problem,
+    and the problem's ∑_k |l_k(x)|² equals ∑_k l_k(x)² for real polynomials.
+    I is an interval integral of a polynomial, hence finite. minI n is the
+    infimum of I over node sets of size n; the set of values is nonempty and
+    bounded below by 0, so this is the true infimum, and the minimum the
+    problem asks for whenever it is attained, which the blueprint argues for
+    every n ≥ 1 (not formalized). minI 0 = 0 and minI 1 = 2. The supporting
+    explicit estimate is pointwise and requires n ≥ 1. The second question,
+    min I = 2 − (1 + o(1))/n, is equivalent to n(2 − minI n) → 1, which
+    not_tendsto_one negates. For the first question, erdos_1131 determines
+    the minimal value of I to first order in 1/n,
+    minI n = 2 − (Γ(1/4)⁴/(16π²) + o(1))/n; the statements do not give its
+    exact value for fixed n.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The human project lead checked the four asymptotic statements in
+    Challenge.lean (erdos_1131, minI_upper_bound, minI_lower_bound and
+    not_tendsto_one) against the problem and confirmed that they formalize
+    the claimed result. The mathematical arguments are proved on paper in
+    blueprint/upper_bound.md and blueprint/lower_bound.md. The full
+    development builds on Lean v4.35.0-rc4. Its only sorry warnings are the
+    five deliberate ones in Challenge.lean. The five theorems in Solution
+    depend only on propext, Classical.choice and Quot.sound.
+    scripts/StatementCheck.lean restates the five Challenge theorems against
+    fresh copies of the three Challenge definitions and proves them from the
+    Solution theorems, with the same axioms. It checks that the copied minI
+    agrees with the development's minI by rfl. The sources use no
+    native_decide, implemented_by, extern, custom axioms, unsafe or opaque
+    declarations, or kernel-bypass options. The only instances the project
+    declares are two IsFiniteMeasure instances, and it declares one tactic
+    macro. leanchecker replays every module of the project, Challenge and
+    Solution included, through Lean's kernel without error. Comparator, from
+    the toolchain's lake comparator, accepts all five theorems against
+    Challenge.lean in its paranoid mode, with Lean's default and paranoid
+    kernels, lean4lean, NanoDa, con-leche and con-ron. It exported the
+    declarations from the built modules on macOS with its sandbox disabled.
+    Plasma AI has reviewed the proof internally. No independent review of
+    the formalization has been recorded.
+
+alignment:
+  namespace: "Erdos1131"
+  statements:
+    - source: "Erdős Problem 1131, the minimal value of I, to first order"
+      lean: "Erdos1131.erdos_1131"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        n(2 − minI n) tends to Γ(1/4)⁴/(16π²) as n → ∞.
+    - source: "Upper bound for min I from the Jacobi–Lobatto nodes"
+      lean: "Erdos1131.minI_upper_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every ε > 0 there is N such that
+        minI n ≤ 2 − (Γ(1/4)⁴/(16π²) − ε)/n for all n ≥ N.
+    - source: "Lower bound for I over every node set"
+      lean: "Erdos1131.minI_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every ε > 0 there is N such that
+        2 − (Γ(1/4)⁴/(16π²) + ε)/n ≤ minI n for all n ≥ N.
+    - source: "Erdős Problem 1131, second question"
+      lean: "Erdos1131.not_tendsto_one"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        n(2 − minI n) does not tend to 1, so min I = 2 − (1 + o(1))/n is
+        false.
+    - source: "blueprint/proof.md §6.1, supporting explicit lower bound"
+      lean: "Erdos1131.lagrangeIntegral_explicit_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For n ≥ 1 and every admissible node set x,
+        2 − 807/n ≤ lagrangeIntegral x.
+
+acknowledgements: "Mathlib and the authors of the cited mathematical sources."
