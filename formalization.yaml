@@ -13,12 +13,10 @@ project:
     lower bounds, and rules out coefficient 1. As a supporting estimate,
     Lean proves I ≥ 2 − 807/n for every node set with n ≥ 1.
   authors:
-    - "Ryan Pettry"
+    - "Plasma AI"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "Ryan Pettry"
-    - "Jacob Parish"
-    - "Andrew Turner"
+    - "Plasma AI"
 
 classification:
   arxiv: ["math.CA"]
