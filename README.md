@@ -16,6 +16,8 @@ Plasma AI developed the paper proofs in `blueprint/` and wrote the Lean formaliz
 
 The complete paper proofs are in `blueprint/upper_bound.md` and `blueprint/lower_bound.md`.
 
+This formalization has been [registered in Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000011).
+
 ## The argument
 
 **Fejér's identity.** For a node set with `n > 0` and node polynomial `w`, put `E_k = w''(x_k)/w'(x_k)`. Hermite interpolation gives `∑_k (1 − E_k(x − x_k)) l_k(x)² = 1`, and integrating gives the exact formula `2 − I = ∑_k E_k ∫_{-1}^{1} (x_k − x) l_k(x)² dx`. Jin (§6.2) cites Brutman and Toledano's Theorem 2.1, Eq. (7), for the cardinal-square identity before integration.
